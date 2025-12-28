@@ -1,0 +1,17 @@
+DROP DATABASE IF EXISTS school_db_4;
+CREATE DATABASE school_db_4;
+USE school_db_4;
+
+CREATE TABLE Teacher (
+    teacherId INT AUTO_INCREMENT PRIMARY KEY,
+    fullName VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+ALTER TABLE Subject
+ADD COLUMN teacherId INT NOT NULL,
+ADD CONSTRAINT fk_subject_teacher
+    FOREIGN KEY (teacherId)
+    REFERENCES Teacher(teacherId)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
